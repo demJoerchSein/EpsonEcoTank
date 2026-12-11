@@ -1,0 +1,10 @@
+{
+  "name": "com.epson.ecotank",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Homey Pro app for Epson EcoTank printers (ET-3950)",
+  "main": "app.js",
+  "dependencies": {
+    "net-snmp": "^3.20.0"
+  }
+}

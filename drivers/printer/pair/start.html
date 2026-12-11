@@ -1,0 +1,24 @@
+<style>
+  .epson-pair { padding: 1em; }
+  .epson-pair input { width: 100%; box-sizing: border-box; margin: 0.5em 0 1em 0; }
+  .epson-pair .err { color: #d33; margin-top: 1em; min-height: 1.5em; }
+</style>
+<div class="epson-pair">
+  <p data-i18n="pair.intro">Enter the IP address of your Epson printer (SNMP must be enabled, which is the default).</p>
+  <input id="host" class="hy-input-text" type="text" placeholder="192.168.178.50" autocomplete="off" />
+  <button id="go" class="hy-button-primary" type="button">Search printer</button>
+  <p id="err" class="err"></p>
+</div>
+<script type="text/javascript">
+  Homey.setTitle('Epson ET-3950');
+  var goBtn = document.getElementById('go');
+  goBtn.addEventListener('click', function () {
+    var errEl = document.getElementById('err');
+    errEl.textContent = '';
+    goBtn.disabled = true;
+    Homey.emit('check_host', { host: document.getElementById('host').value })
+      .then(function () { Homey.showView('list_devices'); })
+      .catch(function (e) { errEl.textContent = (e && e.message) ? e.message : String(e); })
+      .then(function () { goBtn.disabled = false; });
+  });
+</script>

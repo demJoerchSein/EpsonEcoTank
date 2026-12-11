@@ -1,0 +1,16 @@
+{
+  "id": "com.epson.ecotank",
+  "version": "1.0.0",
+  "compatibility": ">=12.0.0",
+  "sdk": 3,
+  "platforms": ["local"],
+  "name": { "en": "Epson EcoTank", "de": "Epson EcoTank" },
+  "description": {
+    "en": "Monitor and control your Epson EcoTank ET-3950 printer: ink levels, maintenance box, status, page counter and printing from flows.",
+    "de": "Überwache und steuere deinen Epson EcoTank ET-3950: Tintenstände, Wartungsbox, Status, Seitenzähler und Drucken aus Flows."
+  },
+  "category": ["tools"],
+  "permissions": [],
+  "brandColor": "#003399",
+  "author": { "name": "Epson Homey" }
+}

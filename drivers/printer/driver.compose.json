@@ -1,0 +1,29 @@
+{
+  "name": { "en": "Epson ET-3950", "de": "Epson ET-3950" },
+  "class": "other",
+  "platforms": ["local"],
+  "connectivity": ["lan"],
+  "capabilities": [
+    "printer_status",
+    "alarm_generic",
+    "ink_black",
+    "ink_cyan",
+    "ink_magenta",
+    "ink_yellow",
+    "ink_maintenance",
+    "pages_total"
+  ],
+  "capabilitiesOptions": {
+    "alarm_generic": { "title": { "en": "Printer problem", "de": "Druckerproblem" } }
+  },
+  "pair": [
+    { "id": "start" },
+    { "id": "list_devices", "template": "list_devices", "navigation": { "next": "add_devices" } },
+    { "id": "add_devices", "template": "add_devices" }
+  ],
+  "settings": [
+    { "id": "host", "type": "text", "value": "", "label": { "en": "IP address / hostname", "de": "IP-Adresse / Hostname" } },
+    { "id": "community", "type": "text", "value": "public", "label": { "en": "SNMP community", "de": "SNMP-Community" } },
+    { "id": "interval", "type": "number", "value": 60, "min": 15, "max": 3600, "label": { "en": "Poll interval", "de": "Abfrageintervall" }, "units": { "en": "seconds", "de": "Sekunden" } }
+  ]
+}

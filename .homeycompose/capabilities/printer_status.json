@@ -1,0 +1,1 @@
+{"type":"enum","title":{"en":"Printer status","de":"Druckerstatus"},"getable":true,"setable":false,"uiComponent":"sensor","values":[{"id":"idle","title":{"en":"Ready","de":"Bereit"}},{"id":"printing","title":{"en":"Printing","de":"Druckt"}},{"id":"warmup","title":{"en":"Warming up","de":"Aufwärmen"}},{"id":"other","title":{"en":"Other","de":"Sonstiges"}}]}

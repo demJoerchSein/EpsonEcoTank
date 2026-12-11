@@ -1,0 +1,1 @@
+{"type":"number","title":{"en":"Total pages printed","de":"Gedruckte Seiten gesamt"},"units":{"en":"pages","de":"Seiten"},"min":0,"decimals":0,"getable":true,"setable":false,"uiComponent":"sensor","insights":true}

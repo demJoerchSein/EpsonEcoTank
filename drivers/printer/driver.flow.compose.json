@@ -1,0 +1,92 @@
+{
+  "triggers": [
+    {
+      "id": "print_started",
+      "title": { "en": "Printing started", "de": "Druck gestartet" }
+    },
+    {
+      "id": "print_finished",
+      "title": { "en": "Printing finished", "de": "Druck beendet" },
+      "tokens": [{ "name": "pages", "type": "number", "title": { "en": "Pages printed", "de": "Gedruckte Seiten" }, "example": 3 }]
+    },
+    {
+      "id": "status_changed",
+      "title": { "en": "Printer status changed", "de": "Druckerstatus geändert" },
+      "tokens": [{ "name": "status", "type": "string", "title": { "en": "Status", "de": "Status" }, "example": "idle" }]
+    },
+    {
+      "id": "ink_low",
+      "title": { "en": "Ink level drops below a value", "de": "Tintenstand fällt unter einen Wert" },
+      "titleFormatted": { "en": "[[color]] drops below [[threshold]] %", "de": "[[color]] fällt unter [[threshold]] %" },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "color",
+          "values": [
+            { "id": "black", "label": { "en": "Black ink", "de": "Tinte Schwarz" } },
+            { "id": "cyan", "label": { "en": "Cyan ink", "de": "Tinte Cyan" } },
+            { "id": "magenta", "label": { "en": "Magenta ink", "de": "Tinte Magenta" } },
+            { "id": "yellow", "label": { "en": "Yellow ink", "de": "Tinte Gelb" } },
+            { "id": "maintenance", "label": { "en": "Maintenance box (remaining)", "de": "Wartungsbox (Restkapazität)" } }
+          ]
+        },
+        { "type": "number", "name": "threshold", "min": 0, "max": 100, "step": 1, "placeholder": { "en": "20", "de": "20" } }
+      ],
+      "tokens": [
+        { "name": "color_name", "type": "string", "title": { "en": "Color", "de": "Farbe" }, "example": "black" },
+        { "name": "level", "type": "number", "title": { "en": "Level (%)", "de": "Stand (%)" }, "example": 18 }
+      ]
+    },
+    {
+      "id": "printer_error",
+      "title": { "en": "A printer problem occurred", "de": "Ein Druckerproblem ist aufgetreten" },
+      "tokens": [{ "name": "error", "type": "string", "title": { "en": "Problem", "de": "Problem" }, "example": "Paper jam" }]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "is_printing",
+      "title": { "en": "Printer is printing", "de": "Drucker druckt" },
+      "titleFormatted": { "en": "Printer !{{is|isn't}} printing", "de": "Drucker !{{druckt|druckt nicht}}" }
+    },
+    {
+      "id": "has_error",
+      "title": { "en": "Printer has a problem", "de": "Drucker hat ein Problem" },
+      "titleFormatted": { "en": "Printer !{{has|has no}} problem", "de": "Drucker hat !{{ein|kein}} Problem" }
+    },
+    {
+      "id": "ink_below",
+      "title": { "en": "Ink level is at or below a value", "de": "Tintenstand ist kleiner oder gleich einem Wert" },
+      "titleFormatted": { "en": "[[color]] !{{is|isn't}} at or below [[threshold]] %", "de": "[[color]] ist !{{kleiner oder gleich|größer als}} [[threshold]] %" },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "color",
+          "values": [
+            { "id": "black", "label": { "en": "Black ink", "de": "Tinte Schwarz" } },
+            { "id": "cyan", "label": { "en": "Cyan ink", "de": "Tinte Cyan" } },
+            { "id": "magenta", "label": { "en": "Magenta ink", "de": "Tinte Magenta" } },
+            { "id": "yellow", "label": { "en": "Yellow ink", "de": "Tinte Gelb" } },
+            { "id": "maintenance", "label": { "en": "Maintenance box (remaining)", "de": "Wartungsbox (Restkapazität)" } }
+          ]
+        },
+        { "type": "number", "name": "threshold", "min": 0, "max": 100, "step": 1, "placeholder": { "en": "20", "de": "20" } }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "print_image",
+      "title": { "en": "Print JPEG image from URL", "de": "JPEG-Bild von URL drucken" },
+      "titleFormatted": { "en": "Print JPEG [[url]] ([[copies]]x)", "de": "JPEG [[url]] drucken ([[copies]]x)" },
+      "args": [
+        { "type": "text", "name": "url", "placeholder": { "en": "https://example.com/image.jpg", "de": "https://example.com/bild.jpg" } },
+        { "type": "number", "name": "copies", "min": 1, "max": 99, "step": 1, "placeholder": { "en": "1", "de": "1" } }
+      ]
+    },
+    {
+      "id": "refresh",
+      "title": { "en": "Refresh printer status now", "de": "Druckerstatus jetzt aktualisieren" }
+    }
+  ]
+}
